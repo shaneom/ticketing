@@ -6,7 +6,7 @@ import { TicketCreatedPublisher } from '../events/publishers/ticket-created-publ
 import { natsWrapper } from '../nats-wrapper';
 
 const router = express.Router();
-const validPrice = (value: number) => Number.isFinite(value) && value > 0 && value <= 1000000 && Math.round(value * 100) === value * 100;
+const validPrice = (value: unknown) => { const amount = Number(value); return Number.isFinite(amount) && amount > 0 && amount <= 1000000 && Math.round(amount * 100) === amount * 100; };
 
 router.post('/api/tickets', requireAuth, [
   body('title').isString().trim().isLength({ min: 3, max: 80 }).withMessage('Title must be between 3 and 80 characters'),
